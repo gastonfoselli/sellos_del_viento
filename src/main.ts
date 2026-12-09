@@ -1,5 +1,6 @@
 import "./styles.css";
 import { createGame } from "./engine/create-game";
+import type { GameHandle } from "./engine/create-game";
 import { parseRendererPreference } from "./engine/renderer-mode";
 import { createTechnicalHud } from "./ui/technical-hud";
 
@@ -11,9 +12,18 @@ if (root === null) {
 
 const preference = parseRendererPreference(window.location.search);
 const hud = createTechnicalHud(root, preference);
+let game: GameHandle | undefined;
+
+const disposeGame = (): void => {
+  game?.dispose();
+  game = undefined;
+};
+
+window.addEventListener("pagehide", disposeGame, { once: true });
+import.meta.hot?.dispose(disposeGame);
 
 try {
-  await createGame(hud.canvas, preference, hud);
+  game = await createGame(hud.canvas, preference, hud);
 } catch (error: unknown) {
   const message =
     error instanceof Error

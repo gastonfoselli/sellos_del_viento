@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Símbolo de Sellos del Viento">
+  <rect width="64" height="64" rx="16" fill="#07120f"/>
+  <path d="M12 36c11-15 23-21 40-17-8 2-13 6-16 12 6-3 12-3 18 0-10 1-17 6-22 15-3-8-10-11-20-10Z" fill="#72e0b9"/>
+  <circle cx="30" cy="31" r="5" fill="#b7f58c"/>
+</svg>
