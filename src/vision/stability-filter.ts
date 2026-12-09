@@ -43,7 +43,7 @@ export class GestureStabilityFilter {
       return undefined;
     }
 
-    if (this.#candidate?.label !== prediction.label) {
+    if (this.#candidate?.label !== prediction.label || timestampMs - this.#lastSeenMs > this.#options.lossGraceMs) {
       this.#candidate = prediction;
       this.#candidateSinceMs = timestampMs;
       this.#lastSeenMs = timestampMs;
