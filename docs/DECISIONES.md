@@ -52,4 +52,10 @@ Este registro conserva las decisiones que afectan al alcance o a la arquitectura
 - El HUD mostrará FPS estabilizados, pero la fase 0 no impondrá un umbral de aprobación asociado a una GPU concreta.
 - La escena limitará el pixel ratio para evitar carga innecesaria en pantallas de alta densidad.
 
+### D-009 — Cambio de backend en la fase 0
+
+- El selector de backend navega a una URL con o sin `?renderer=webgl` y reinicializa la aplicación.
+- El reinicio de la animación al cambiar de backend es esperado y se acepta en la fase 0.
+- No se implementará un cambio de backend en caliente mientras no exista una necesidad de experiencia de usuario que justifique esa complejidad.
+
 

@@ -2,7 +2,7 @@
 
 ## Fase 0 — Base
 
-Estado: **implementación terminada; pendiente de aprobación manual**.
+Estado: **aprobada**.
 
 ### Alcance aprobado
 
@@ -24,7 +24,7 @@ Estado: **implementación terminada; pendiente de aprobación manual**.
 - [x] Tests automatizados implementados.
 - [x] Build, typecheck y tests ejecutados sin errores.
 - [x] Despliegue de GitHub Pages verificado.
-- [ ] Prueba manual en Chrome realizada por el responsable del proyecto.
+- [x] Prueba manual en Chrome realizada por el responsable del proyecto.
 
 ### Evidencia automática
 
@@ -36,8 +36,17 @@ Estado: **implementación terminada; pendiente de aprobación manual**.
 - Sitio HTTPS: `https://gastonfoselli.github.io/sellos_del_viento/`.
 - En la comprobación del sitio publicado, la selección automática activó WebGPU y `?renderer=webgl` activó WebGL 2; ambos modos quedaron operativos sin errores de consola.
 
-### Verificación manual pendiente
+### Verificación manual — 2026-12-09
 
-Para aprobar definitivamente la fase, el responsable deberá abrir la aplicación en Chrome sobre Windows 11 y seguir `docs/PRUEBA_MANUAL_FASE_0.md`. La comprobación automática anterior no sustituye su validación sobre el equipo de juego.
+El responsable probó el sitio publicado en Chrome sobre Windows 11 y confirmó:
+
+- La selección automática activó WebGPU.
+- El botón **Forzar WebGL 2** activó WebGL 2.
+- La escena continuó animada y sin parpadeos, geometrías faltantes ni pantalla de error.
+- FPS y tiempo de cuadro se actualizaron en ambos modos.
+- WebGL 2 mostró un rendimiento algo menor que WebGPU, sin impedir la prueba.
+- La animación se reinició al cambiar de modo porque la navegación reconstruye el renderer; este comportamiento se acepta para la fase 0.
+
+Resultado: **fase 0 aprobada por el responsable del proyecto**.
 
 
