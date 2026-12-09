@@ -44,5 +44,7 @@ En la configuración del repositorio, GitHub Pages debe usar **GitHub Actions** 
 
 ## Privacidad
 
-La fase 0 no solicita acceso a la cámara. En las fases posteriores, el video se procesará localmente y nunca se subirá ni se guardará.
+El laboratorio de fase 1 se abre con `?screen=gestures`. Solicita cámara mediante un botón; procesa video localmente, sin guardarlo ni subirlo. Los puntos se exportan a JSON por acción explícita y el modelo entrenado se guarda en IndexedDB. Instrucciones en [docs/PRUEBA_MANUAL_FASE_1.md](docs/PRUEBA_MANUAL_FASE_1.md).
+
+El detector descarga su modelo base y WASM desde Google Storage y jsDelivr con versiones fijadas; necesita conectividad para la primera carga.
 

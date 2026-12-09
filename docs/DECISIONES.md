@@ -71,7 +71,7 @@ Este registro conserva las decisiones que afectan al alcance o a la arquitectura
 
 - Ningún cuadro de video se guarda, descarga o sube.
 - El grabador solo persiste puntos normalizados, etiqueta, identificador de participante y marcas de tiempo.
-- Las muestras y el modelo entrenado se conservan en almacenamiento local del origen; las exportaciones requieren una acción explícita.
+- Las muestras se mantienen en memoria y se exportan a JSON por acción explícita. El modelo se conserva en IndexedDB del origen. La pantalla avisa que se deben exportar las muestras antes de cerrar.
 - Los binarios WASM y el modelo base de MediaPipe se descargan desde URLs oficiales o de distribución con versión fijada. Esa descarga no contiene datos de la cámara.
 
 ### D-012 — Clasificador y evaluación
@@ -85,5 +85,12 @@ Este registro conserva las decisiones que afectan al alcance o a la arquitectura
 
 - Las teclas `1` a `6` y controles visibles equivalentes simulan los seis sellos.
 - La simulación recorre el mismo canal de eventos estables que la clasificación real para poder probar la experiencia sin cámara.
+
+### D-014 — Laboratorio independiente
+
+- El laboratorio se abre con `?screen=gestures`; la escena gráfica de fase 0 sigue accesible en la raíz.
+- El entrenamiento usa CPU y pausa la cámara. La inferencia se ejecuta en el worker.
+- La prueba automatizada de cámara usa el dispositivo sintético de Chrome y no demuestra reconocimiento de manos reales.
+- Referencias consultadas: [Hand Landmarker](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Web), [entrenamiento TensorFlow.js](https://www.tensorflow.org/js/guide/train_models), [persistencia](https://www.tensorflow.org/js/guide/save_load), [getUserMedia](https://developer.mozilla.org/en-US/docs/Web/API/MediaDevices/getUserMedia).
 
 

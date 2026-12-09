@@ -65,11 +65,11 @@ Estado: **en desarrollo**.
 ### Plan de trabajo
 
 - [x] Revisar la documentación vigente y fijar versiones exactas.
-- [ ] Definir sellos, tipos de mensajes y normalización como datos y lógica pura.
-- [ ] Implementar cámara, worker e inferencia sin subir ni guardar video.
-- [ ] Implementar grabación local, importación y exportación de muestras.
-- [ ] Implementar entrenamiento, persistencia local y evaluación por persona excluida.
-- [ ] Implementar pantalla de prueba y alternativa por teclado.
+- [x] Definir sellos, tipos de mensajes y normalización como datos y lógica pura.
+- [x] Implementar cámara, worker e inferencia sin subir ni guardar video.
+- [x] Implementar grabación local, importación y exportación de muestras.
+- [x] Implementar entrenamiento, persistencia local y evaluación por persona excluida.
+- [x] Implementar pantalla de prueba y alternativa por teclado.
 - [ ] Completar tests, build, documentación y publicación.
 - [ ] Validar con cámara y manos reales las tres metas medibles.
 
@@ -77,6 +77,16 @@ Estado: **en desarrollo**.
 
 - `@mediapipe/tasks-vision` 1.3.0.
 - `@tensorflow/tfjs` 4.22.0.
+
+### Implementación disponible
+
+- Catálogo JSON, normalización de 129 características y filtro de estabilidad.
+- Cámara, worker de MediaPipe con delegado CPU y clasificador TensorFlow.js.
+- Laboratorio con seis teclas, grabador en memoria, exportación/importación JSON y entrenamiento local.
+- Evaluación por participante excluido y modelo persistido en IndexedDB.
+- Instructivo: `docs/PRUEBA_MANUAL_FASE_1.md`.
+
+La fase **no está aprobada**: faltan muestras humanas y evidencia de las tres metas de reconocimiento. No se atribuye precisión real a las pruebas sintéticas.
 
 La documentación consultada fue la guía web vigente de Hand Landmarker, las guías
 de modelos, entrenamiento y persistencia de TensorFlow.js, y las referencias web
