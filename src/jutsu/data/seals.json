@@ -1,0 +1,38 @@
+[
+  {
+    "id": "tigre",
+    "name": "Tigre",
+    "key": "1",
+    "description": "Índices y medios arriba, con las manos juntas sin entrelazar."
+  },
+  {
+    "id": "buey",
+    "name": "Buey",
+    "key": "2",
+    "description": "Una mano horizontal delante de la otra vertical, con los dedos abiertos."
+  },
+  {
+    "id": "perro",
+    "name": "Perro",
+    "key": "3",
+    "description": "Un puño debajo de la palma abierta de la otra mano."
+  },
+  {
+    "id": "pajaro",
+    "name": "Pájaro",
+    "key": "4",
+    "description": "Índices y pulgares unidos por las puntas para formar un triángulo."
+  },
+  {
+    "id": "carnero",
+    "name": "Carnero",
+    "key": "5",
+    "description": "Dos puños separados con los pulgares hacia arriba."
+  },
+  {
+    "id": "serpiente",
+    "name": "Serpiente",
+    "key": "6",
+    "description": "Palmas abiertas enfrentadas sin tocarse."
+  }
+]
