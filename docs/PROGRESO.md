@@ -88,6 +88,14 @@ Estado: **en desarrollo**.
 
 La fase **no está aprobada**: faltan muestras humanas y evidencia de las tres metas de reconocimiento. No se atribuye precisión real a las pruebas sintéticas.
 
+### Verificación técnica — 2026-12-09
+
+- Typecheck y build aprobados.
+- 18 pruebas unitarias aprobadas.
+- 6 pruebas de Chrome aprobadas en GitHub Actions: renderer, teclado, formulario adaptable, worker con cámara sintética y entrenamiento/persistencia con puntos sintéticos.
+- El primer despliegue de este incremento falló al buscar el artefacto `github-pages`; una consulta posterior confirmó que sí existía y no estaba vencido. Se vuelve a ejecutar la publicación con este registro documental.
+- Vite informa tamaños grandes del worker y de TensorFlow.js. MediaPipe emite mensajes informativos de XNNPACK y advertencias internas; no impidieron procesar la cámara sintética.
+
 La documentación consultada fue la guía web vigente de Hand Landmarker, las guías
 de modelos, entrenamiento y persistencia de TensorFlow.js, y las referencias web
 de `getUserMedia`, `requestVideoFrameCallback` y objetos transferibles.
