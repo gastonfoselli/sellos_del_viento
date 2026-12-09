@@ -1,0 +1,25 @@
+import "./styles.css";
+import { createGame } from "./engine/create-game";
+import { parseRendererPreference } from "./engine/renderer-mode";
+import { createTechnicalHud } from "./ui/technical-hud";
+
+const root = document.querySelector<HTMLElement>("#app");
+
+if (root === null) {
+  throw new Error("No se encontró el contenedor principal de la aplicación.");
+}
+
+const preference = parseRendererPreference(window.location.search);
+const hud = createTechnicalHud(root, preference);
+
+try {
+  await createGame(hud.canvas, preference, hud);
+} catch (error: unknown) {
+  const message =
+    error instanceof Error
+      ? error.message
+      : "El navegador rechazó la inicialización gráfica.";
+  console.error("No se pudo iniciar Sellos del Viento.", error);
+  hud.setError(`${message} Probá actualizar Chrome o iniciar el modo WebGL 2.`);
+}
+

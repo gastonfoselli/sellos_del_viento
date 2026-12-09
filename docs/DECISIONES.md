@@ -22,7 +22,7 @@ Este registro conserva las decisiones que afectan al alcance o a la arquitectura
 - El gestor del proyecto será npm y se conservará `package-lock.json`.
 - Todas las dependencias directas tendrán versiones exactas, sin rangos ni la etiqueta `latest`.
 - Se instalarán las librerías a medida que una fase las necesite. Rapier, MediaPipe y TensorFlow.js no forman parte de la fase 0.
-- La fase 0 usa TypeScript 7.0.2, Vite 8.4.2, Three.js 0.187.0, Vitest 5.1.2 y Playwright 1.65.1.
+- La fase 0 usa TypeScript 7.0.2, Vite 8.4.2, Three.js 0.187.0, `@types/three` 0.187.0, Vitest 5.1.2 y Playwright 1.65.1.
 
 ### D-004 — Publicación
 
