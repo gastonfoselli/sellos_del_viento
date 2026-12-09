@@ -49,4 +49,37 @@ El responsable probó el sitio publicado en Chrome sobre Windows 11 y confirmó:
 
 Resultado: **fase 0 aprobada por el responsable del proyecto**.
 
+## Fase 1 — Gestos
+
+Estado: **en desarrollo**.
+
+### Alcance
+
+- Cámara iniciada únicamente por una acción explícita del usuario.
+- MediaPipe Hand Landmarker para dos manos dentro de un Web Worker.
+- Normalización de puntos y clasificador pequeño con TensorFlow.js.
+- Grabador que conserva solamente puntos de las manos y metadatos de la muestra.
+- Simulación completa de los seis sellos con las teclas `1` a `6`.
+- Banco de pruebas para precisión, latencia y activaciones falsas.
+
+### Plan de trabajo
+
+- [x] Revisar la documentación vigente y fijar versiones exactas.
+- [ ] Definir sellos, tipos de mensajes y normalización como datos y lógica pura.
+- [ ] Implementar cámara, worker e inferencia sin subir ni guardar video.
+- [ ] Implementar grabación local, importación y exportación de muestras.
+- [ ] Implementar entrenamiento, persistencia local y evaluación por persona excluida.
+- [ ] Implementar pantalla de prueba y alternativa por teclado.
+- [ ] Completar tests, build, documentación y publicación.
+- [ ] Validar con cámara y manos reales las tres metas medibles.
+
+### Dependencias revisadas
+
+- `@mediapipe/tasks-vision` 1.3.0.
+- `@tensorflow/tfjs` 4.22.0.
+
+La documentación consultada fue la guía web vigente de Hand Landmarker, las guías
+de modelos, entrenamiento y persistencia de TensorFlow.js, y las referencias web
+de `getUserMedia`, `requestVideoFrameCallback` y objetos transferibles.
+
 

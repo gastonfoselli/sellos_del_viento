@@ -58,4 +58,32 @@ Este registro conserva las decisiones que afectan al alcance o a la arquitectura
 - El reinicio de la animación al cambiar de backend es esperado y se acepta en la fase 0.
 - No se implementará un cambio de backend en caliente mientras no exista una necesidad de experiencia de usuario que justifique esa complejidad.
 
+## 2026-12-09 — Fase 1
+
+### D-010 — Ejecución local de visión
+
+- La cámara se solicita solo después de pulsar un control explícito y se detiene al salir o al pedirlo.
+- El hilo principal convierte cada cuadro nuevo en un `ImageBitmap` transferible y mantiene como máximo un cuadro en vuelo.
+- MediaPipe Hand Landmarker ejecuta detección para dos manos en un Web Worker con CPU para no exigir GPU y no bloquear el render del juego.
+- El worker no recibe ni conoce ninguna URL de servidor a la que pueda enviar cuadros.
+
+### D-011 — Privacidad y persistencia
+
+- Ningún cuadro de video se guarda, descarga o sube.
+- El grabador solo persiste puntos normalizados, etiqueta, identificador de participante y marcas de tiempo.
+- Las muestras y el modelo entrenado se conservan en almacenamiento local del origen; las exportaciones requieren una acción explícita.
+- Los binarios WASM y el modelo base de MediaPipe se descargan desde URLs oficiales o de distribución con versión fijada. Esa descarga no contiene datos de la cámara.
+
+### D-012 — Clasificador y evaluación
+
+- TensorFlow.js 4.22.0 implementará una red densa pequeña con una salida para los seis sellos y otra para `ninguno`.
+- El entrenamiento separará obligatoriamente una persona completa como conjunto de evaluación; no se mezclan muestras de esa persona en entrenamiento.
+- El modelo entrenado se guarda en IndexedDB y el worker hace la inferencia.
+- El filtro inicial exige confianza superior a 0,85 durante 200 ms, tolera pérdidas breves y reinicia la secuencia a los 3 segundos.
+
+### D-013 — Controles sin cámara
+
+- Las teclas `1` a `6` y controles visibles equivalentes simulan los seis sellos.
+- La simulación recorre el mismo canal de eventos estables que la clasificación real para poder probar la experiencia sin cámara.
+
 
