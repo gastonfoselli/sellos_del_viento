@@ -15,6 +15,25 @@
   --shadow-panel: 0 24px 80px rgba(0, 0, 0, 0.42);
 }
 
+body.lab-page { overflow: auto; }
+.lab-shell { max-width: 1080px; margin: auto; padding: 32px 20px; line-height: 1.6; }
+.lab-shell h1 { max-width: none; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.1; }
+.lab-panel { margin-top: 24px; padding: 24px; border: 1px solid var(--color-line); border-radius: 16px; background: var(--color-surface); }
+.lab-shell video { display: block; width: min(100%, 640px); aspect-ratio: 4 / 3; background: #020806; transform: scaleX(-1); border-radius: 12px; }
+.lab-shell button, .lab-shell input, .lab-shell select { font: inherit; color: var(--color-ink); background: #19382d; border: 1px solid var(--color-line); border-radius: 8px; min-height: 44px; padding: 8px 12px; max-width: 100%; }
+.lab-shell button { cursor: pointer; }
+.lab-shell button:hover { border-color: var(--color-accent); }
+.lab-shell button:disabled { opacity: .5; cursor: default; }
+.lab-shell :focus-visible { outline: 3px solid var(--color-accent-strong); outline-offset: 3px; }
+.lab-shell label { display: grid; gap: 8px; margin: 16px 0; }
+.lab-shell input, .lab-shell select { width: 100%; min-width: 0; }
+.lab-panel { min-width: 0; overflow-wrap: anywhere; }
+.lab-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.seal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.seal-grid small { display: block; font-size: .85rem; color: var(--color-muted); }
+.lab-shell pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+#camera-error { color: var(--color-danger); }
+
 * {
   box-sizing: border-box;
 }

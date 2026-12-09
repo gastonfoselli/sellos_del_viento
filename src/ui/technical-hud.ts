@@ -93,6 +93,7 @@ export function createTechnicalHud(
           ${preference === "webgl" ? "Probar selección automática" : "Forzar WebGL 2"}
         </a>
         <p class="hud-note">La escena usa WebGPURenderer y materiales TSL en ambos modos.</p>
+        <a class="mode-switch" href="?screen=gestures">Laboratorio de gestos</a>
       </section>
 
       <p class="scene-caption" aria-hidden="true">Santuario de calibración · Sector 00</p>

@@ -11,6 +11,12 @@ if (root === null) {
 }
 
 const preference = parseRendererPreference(window.location.search);
+if (new URLSearchParams(window.location.search).get('screen') === 'gestures') {
+  const { createGestureLab } = await import('./ui/gesture-lab');
+  const dispose = createGestureLab(root);
+  window.addEventListener('pagehide', dispose, { once: true });
+  import.meta.hot?.dispose(dispose);
+} else {
 const hud = createTechnicalHud(root, preference);
 let game: GameHandle | undefined;
 
@@ -31,5 +37,6 @@ try {
       : "El navegador rechazó la inicialización gráfica.";
   console.error("No se pudo iniciar Sellos del Viento.", error);
   hud.setError(`${message} Probá actualizar Chrome o iniciar el modo WebGL 2.`);
+}
 }
 
