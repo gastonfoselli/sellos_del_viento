@@ -1,5 +1,17 @@
 # Decisiones técnicas
 
+## 2026-12-10 — Revisión de posturas en fase 1
+
+### D-015 — Catálogo v2 de manos separadas
+
+- Por solicitud del responsable tras las pruebas reales, tres sellos usan una mano y tres usan dos manos separadas; se eliminan contacto, cruce y entrelazado.
+- El JSON declara `handCount` por sello. Grabación e inferencia comprueban la cantidad; el teclado conserva las teclas 1–6.
+- El vector v2 tiene 128 valores: dos formas normalizadas de 63 valores y dos indicadores de presencia. Se elimina la distancia entre muñecas para que separar las manos no cambie la clase.
+- Una sola mano ocupa siempre el primer bloque; se refleja el eje horizontal de la izquierda para usar una convención común. La equivalencia en manos reales sigue pendiente de prueba.
+- El esquema `separated-v2` y la clave IndexedDB `sellos-separated-v2-128` impiden mezclar muestras o cargar el modelo antiguo. Los archivos del usuario y el modelo v1 se conservan.
+- El informe de datos insuficientes identifica conjunto, persona(s), clase y conteo. Esto corrige el mensaje ambiguo observado durante la grabación anterior.
+- Se revisaron nuevamente las guías oficiales de Hand Landmarker y de persistencia TensorFlow.js; no cambian las versiones de dependencias.
+
 Este registro conserva las decisiones que afectan al alcance o a la arquitectura. Las fechas usan la zona horaria de Buenos Aires.
 
 ## 2026-12-09 — Fase 0

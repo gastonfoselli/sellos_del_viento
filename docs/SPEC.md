@@ -1,5 +1,11 @@
 # Juego de jutsus por webcam: plan del MVP
 
+> Enmienda aprobada por el responsable (2026-12-10): las posturas originales de
+> sellos se reemplazan por el catálogo v2 de una mano o dos manos separadas.
+> La tabla vigente está en `docs/PRUEBA_MANUAL_FASE_1.md` y los datos ejecutables
+> en `src/jutsu/data/seals.json`. El resto de este documento conserva la propuesta
+> original como referencia; las posturas antiguas no deben usarse para nuevas tomas.
+
 Dec 8, 2026 · @Gaston
 
 ## Visión y alcance del MVP

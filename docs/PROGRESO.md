@@ -1,5 +1,22 @@
 # Progreso
 
+## Revisión activa — 2026-12-10
+
+La fase 1 sigue pendiente de aceptación real. A pedido del responsable se cambia
+al catálogo v2: Tigre, Perro y Pájaro de una mano; Buey, Carnero y Serpiente de dos
+manos separadas. Grabador, normalización y clasificador se adaptaron al nuevo
+esquema; es necesario grabar nuevas muestras y reentrenar. Los resultados del
+catálogo anterior no acreditan el reconocimiento de v2.
+
+Se preservan los JSON y el modelo anterior, pero no se cargan como v2. La guía
+manual incluye las nuevas posturas, compatibilidad y controles de cantidad.
+
+Verificación v2: typecheck y build aprobados, 23 pruebas unitarias y 7 pruebas de
+Chrome aprobadas. Se verificaron normalización de una/dos manos, reflexión de una
+mano, independencia de distancia entre muñecas, rechazo de muestras v1, errores
+de conteo detallados, importación/entrenamiento v2 y cámara sintética. Esto no
+demuestra precisión, latencia física ni falsos positivos del nuevo catálogo.
+
 ## Fase 0 — Base
 
 Estado: **aprobada**.
