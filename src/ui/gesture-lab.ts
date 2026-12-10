@@ -1,8 +1,8 @@
-import { sealDefinitions, getSealDefinition, isGestureLabel } from '../jutsu/seal-catalog';
+import { sealDefinitions, getSealDefinition, isGestureLabel, GESTURE_SCHEMA } from '../jutsu/seal-catalog';
 import type { SealId } from '../jutsu/seal-catalog';
 import { CameraPipeline } from '../vision/camera-pipeline';
 import { GestureStabilityFilter } from '../vision/stability-filter';
-import { labels, parseDataset } from '../vision/dataset';
+import { labels, parseDataset, acceptsHandCount } from '../vision/dataset';
 import type { GestureSample } from '../vision/types';
 
 export function createGestureLab(root: HTMLElement): () => void {
@@ -10,12 +10,13 @@ export function createGestureLab(root: HTMLElement): () => void {
   root.innerHTML = `<main class="lab-shell">
     <header><p class="eyebrow">Fase 1 · Laboratorio de gestos</p><h1>Sellos del Viento</h1>
     <p>Practicá con las teclas 1–6 o prepará el reconocimiento con tus manos.</p><a href="?">Ver campo de prueba gráfico</a></header>
+    <p role="note">Catálogo v2: manos separadas. Hay sellos de una mano y de dos. Necesitás grabar muestras nuevas y volver a entrenar; los archivos y modelos anteriores no se usan ni se borran.</p>
     <section class="lab-panel"><h2>1. Cámara y reconocimiento</h2>
     <p>El video se procesa en tu equipo. Solo se conservan puntos cuando activás el grabador. No se pide micrófono.</p>
     <video muted playsinline aria-label="Vista local de la cámara"></video>
     <div class="lab-actions"><button id="start-camera">Activar cámara</button><button id="stop-camera" disabled>Apagar cámara</button></div>
     <p id="camera-status" role="status">Cámara apagada</p><p id="camera-error" role="alert"></p>
-    <dl><dt>Manos visibles</dt><dd id="hands">0 / 2</dd><dt>Detección e inferencia</dt><dd id="processing">—</dd></dl>
+    <dl><dt>Manos visibles (máximo 2)</dt><dd id="hands">0</dd><dt>Detección e inferencia</dt><dd id="processing">—</dd></dl>
     <p id="prediction">Sin modelo entrenado</p><p id="accepted" role="status">Esperando un sello</p>
     <div class="seal-grid">${sealDefinitions.map(s => `<button data-seal="${s.id}" title="${s.description}"><kbd>${s.key}</kbd> ${s.name}<small>${s.description}</small></button>`).join('')}</div>
     <p>El teclado es una simulación y no cuenta como evidencia de reconocimiento.</p></section>
@@ -23,6 +24,7 @@ export function createGestureLab(root: HTMLElement): () => void {
     <p>Usá un alias por persona (sin nombre real). Cambiá distancia, ángulo e iluminación entre tomas. Meta: 300 muestras por clase y persona, incluyendo «Ninguno».</p>
     <label>Participante <input id="subject" value="persona-1" maxlength="40" pattern="[a-zA-Z0-9_-]+"></label>
     <label>Etiqueta <select id="label">${labels.map(l => `<option value="${l}">${l === 'none' ? 'Ninguno · posturas ajenas a los sellos' : getSealDefinition(l).name}</option>`).join('')}</select></label>
+    <p id="pose-guide"></p><p>En los sellos de una mano podés usar cualquiera: mantené la otra fuera de cámara. En Buey, izquierda y derecha se refieren a tus manos, aunque la vista esté espejada.</p>
     <div class="lab-actions"><button id="record" disabled>Iniciar toma</button><button id="export">Exportar puntos JSON</button></div>
     <label>Importar puntos JSON <input id="import" type="file" accept="application/json,.json"></label>
     <p id="record-status" role="status">No se están grabando puntos.</p><p id="counts"></p>
@@ -35,6 +37,12 @@ export function createGestureLab(root: HTMLElement): () => void {
     const found = root.querySelector<T>(`#${id}`); if (!found) throw new Error(`Falta ${id}`); return found;
   };
   const status = (id: string, value: string) => { el(id).textContent = value; };
+  const updatePose = () => {
+    const label = el<HTMLSelectElement>('label').value;
+    if (!isGestureLabel(label)) return;
+    status('pose-guide', label === 'none' ? 'Una o dos manos visibles con posturas que no sean sellos. Grabá ejemplos de ambas cantidades.' : `${getSealDefinition(label).handCount} mano(s). ${getSealDefinition(label).description}`);
+  };
+  el('label').onchange = updatePose; updatePose();
   const video = root.querySelector('video'); if (!video) throw new Error('Falta video');
   const filter = new GestureStabilityFilter();
   let recording = false;
@@ -61,19 +69,23 @@ export function createGestureLab(root: HTMLElement): () => void {
       el<HTMLButtonElement>('start-camera').disabled = state !== 'stopped' || training;
       el<HTMLButtonElement>('stop-camera').disabled = state === 'stopped';
       el<HTMLButtonElement>('record').disabled = state !== 'running';
-      if (state === 'stopped') { stopRecording(); filter.reset(); status('hands', '0 / 2'); }
+      if (state === 'stopped') { stopRecording(); filter.reset(); status('hands', '0'); status('prediction', 'Cámara apagada'); }
     },
     onError(message) { status('camera-error', message); },
     onResult(result) {
-      status('hands', `${result.frame.hands.length} / 2`);
+      status('hands', `${result.frame.hands.length}`);
       status('processing', `${result.processingMs.toFixed(1)} ms`);
-      if (result.prediction) status('prediction', `${result.prediction.label}: ${(result.prediction.confidence * 100).toFixed(1)} %`);
+      status('prediction', result.prediction ? `${result.prediction.label}: ${(result.prediction.confidence * 100).toFixed(1)} %` : result.features ? 'Sin modelo v2 entrenado' : 'Sin manos válidas');
       const stable = filter.update(result.prediction, result.frame.timestampMs);
       if (stable) accepted(stable.sealId, 'cámara');
+      if (recording) {
+        const selected = el<HTMLSelectElement>('label').value;
+        if (isGestureLabel(selected)) status('record-status', result.features && acceptsHandCount(selected, result.frame.hands.length) ? 'Grabando puntos · hasta 10 muestras por segundo.' : `Toma en espera: ${selected === 'none' ? 'mostrá una o dos manos' : `este sello necesita ${getSealDefinition(selected).handCount} mano(s) visibles`}.`);
+      }
       if (recording && result.features && result.frame.timestampMs - lastRecorded >= 100 && samples.length < 30000) {
         const label = el<HTMLSelectElement>('label').value;
-        if (!isGestureLabel(label)) return;
-        samples.push({ id: crypto.randomUUID(), subjectId: el<HTMLInputElement>('subject').value, label, features: result.features, recordedAt: new Date().toISOString() });
+        if (!isGestureLabel(label) || !acceptsHandCount(label, result.frame.hands.length)) return;
+        samples.push({ schema: GESTURE_SCHEMA, id: crypto.randomUUID(), subjectId: el<HTMLInputElement>('subject').value, label, features: result.features, recordedAt: new Date().toISOString() });
         lastRecorded = result.frame.timestampMs; updateCounts();
       }
     },
@@ -85,11 +97,11 @@ export function createGestureLab(root: HTMLElement): () => void {
     if (!/^[a-zA-Z0-9_-]{1,40}$/.test(el<HTMLInputElement>('subject').value)) { status('record-status', 'Usá un alias de 1–40 letras, números, guiones o guiones bajos.'); return; }
     recording = true; el('record').textContent = 'Detener toma';
     el<HTMLInputElement>('subject').disabled = true; el<HTMLSelectElement>('label').disabled = true;
-    status('record-status', 'Grabando puntos de dos manos · hasta 10 muestras por segundo.');
+    status('record-status', 'Preparando toma: mostrá la cantidad de manos indicada para el sello.');
   };
   el('export').onclick = () => {
     const url = URL.createObjectURL(new Blob([JSON.stringify(samples)], { type: 'application/json' }));
-    const link = document.createElement('a'); link.href = url; link.download = 'sellos-puntos.json'; link.click();
+    const link = document.createElement('a'); link.href = url; link.download = 'sellos-puntos-v2.json'; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   };
   el<HTMLInputElement>('import').onchange = async event => {

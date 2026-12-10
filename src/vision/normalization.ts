@@ -1,7 +1,9 @@
 import type { HandObservation, Point3, VisionFrame } from "./types";
 
 export const LANDMARKS_PER_HAND = 21;
-export const NORMALIZED_FEATURE_COUNT = LANDMARKS_PER_HAND * 2 * 3 + 3;
+// Two wrist-relative shapes plus explicit presence flags. Distance between hands
+// is intentionally omitted: the new poses do not depend on touching or overlap.
+export const NORMALIZED_FEATURE_COUNT = LANDMARKS_PER_HAND * 2 * 3 + 2;
 
 const MINIMUM_HAND_SCALE = 1e-6;
 
@@ -73,18 +75,29 @@ function appendNormalizedHand(
 export function normalizeVisionFrame(
   frame: VisionFrame,
 ): readonly number[] | undefined {
-  if (frame.hands.length !== 2 || !frame.hands.every(hasValidLandmarks)) {
+  if (frame.hands.length < 1 || frame.hands.length > 2 || !frame.hands.every(hasValidLandmarks)) {
     return undefined;
   }
 
   const orderedHands = sortHands(frame.hands);
   const first = orderedHands[0];
   const second = orderedHands[1];
-  if (first === undefined || second === undefined) {
+  if (first === undefined) {
     return undefined;
   }
 
   const firstScale = handScale(first);
+  if (firstScale < MINIMUM_HAND_SCALE) return undefined;
+  if (second === undefined) {
+    // A single hand occupies the first slot regardless of side. Reflect left
+    // hands to the right-hand convention so either hand can perform the pose.
+    const features: number[] = [];
+    appendNormalizedHand(features, first, firstScale);
+    if (first.handedness === 'Left') {
+      for (let i = 0; i < features.length; i += 3) features[i] = -(features[i] ?? 0);
+    }
+    return [...features, ...Array<number>(63).fill(0), 1, 0];
+  }
   const secondScale = handScale(second);
   if (firstScale < MINIMUM_HAND_SCALE || secondScale < MINIMUM_HAND_SCALE) {
     return undefined;
@@ -94,17 +107,7 @@ export function normalizeVisionFrame(
   appendNormalizedHand(features, first, firstScale);
   appendNormalizedHand(features, second, secondScale);
 
-  const firstWrist = first.landmarks[0];
-  const secondWrist = second.landmarks[0];
-  if (firstWrist === undefined || secondWrist === undefined) {
-    return undefined;
-  }
-  const averageScale = (firstScale + secondScale) / 2;
-  features.push(
-    (secondWrist.x - firstWrist.x) / averageScale,
-    (secondWrist.y - firstWrist.y) / averageScale,
-    (secondWrist.z - firstWrist.z) / averageScale,
-  );
+  features.push(1, 1);
 
   return features.length === NORMALIZED_FEATURE_COUNT ? features : undefined;
 }

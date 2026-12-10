@@ -68,11 +68,27 @@ describe("normalizeVisionFrame", () => {
     );
   });
 
-  it("rechaza cuadros que no contengan exactamente dos manos", () => {
-    expect(
-      normalizeVisionFrame(
-        createFrame([createHand("Left", { x: 0.2, y: 0.3, z: 0 })]),
-      ),
-    ).toBeUndefined();
+  it('acepta una mano y marca la segunda como ausente', () => {
+    const features = normalizeVisionFrame(createFrame([createHand('Right', { x: 0, y: 0, z: 0 })]));
+    expect(features).toHaveLength(128);
+    expect(features?.slice(63,126)).toEqual(Array(63).fill(0));
+    expect(features?.slice(126)).toEqual([1,0]);
+  });
+  it('normaliza igual una postura de una mano y su reflejo', () => {
+    const right = createHand('Right', { x: 0, y: 0, z: 0 });
+    const left: HandObservation = { ...right, handedness: 'Left', landmarks: right.landmarks.map(p => ({ ...p, x: -p.x })) };
+    const a = normalizeVisionFrame(createFrame([right]));
+    const b = normalizeVisionFrame(createFrame([left]));
+    a?.forEach((value, i) => expect(b?.[i]).toBeCloseTo(value));
+  });
+  it('rechaza ausencia de manos y puntos degenerados', () => {
+    expect(normalizeVisionFrame(createFrame([]))).toBeUndefined();
+    expect(normalizeVisionFrame(createFrame([createHand('Right', { x: 0, y: 0, z: 0 }, 0)]))).toBeUndefined();
+  });
+  it('no depende de la distancia entre las manos', () => {
+    const left = createHand('Left', { x: 0, y: 0, z: 0 });
+    const near = normalizeVisionFrame(createFrame([left, createHand('Right', { x: 0.3, y: 0, z: 0 })]));
+    const far = normalizeVisionFrame(createFrame([left, createHand('Right', { x: 0.8, y: 0, z: 0 })]));
+    near?.forEach((value, i) => expect(far?.[i]).toBeCloseTo(value));
   });
 });

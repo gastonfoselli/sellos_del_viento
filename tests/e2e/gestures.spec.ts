@@ -34,8 +34,8 @@ test('entrena e importa puntos sintéticos y persiste un modelo local', async ({
   test.setTimeout(90000);
   const labels = ['tigre', 'buey', 'perro', 'pajaro', 'carnero', 'serpiente', 'none'];
   const samples = ['entrenamiento', 'evaluacion'].flatMap(subjectId => labels.flatMap((label, index) => Array.from({ length: 10 }, (_, n) => ({
-    id: `${subjectId}-${label}-${n}`, subjectId, label, recordedAt: '2026-12-09',
-    features: Array.from({ length: 129 }, (_, i) => i === index ? 1 : 0),
+    schema: 'separated-v2', id: `${subjectId}-${label}-${n}`, subjectId, label, recordedAt: '2026-12-10',
+    features: [...Array.from({ length: 126 }, (_, i) => i === index ? 1 : 0), 1, ['buey', 'carnero', 'serpiente'].includes(label) ? 1 : 0],
   }))));
   await page.goto('./?screen=gestures');
   await page.locator('#import').setInputFiles({ name: 'sintetico.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(samples)) });
@@ -45,4 +45,15 @@ test('entrena e importa puntos sintéticos y persiste un modelo local', async ({
   await expect(page.locator('#training-status')).toContainText('Modelo guardado localmente', { timeout: 60000 });
   await expect(page.locator('#report')).toContainText('tigre:');
   expect(await page.evaluate(async () => (await indexedDB.databases()).some(db => db.name === 'tensorflowjs'))).toBe(true);
+});
+
+test('explica posturas v2 y rechaza archivos anteriores sin mezclarlos', async ({ page }) => {
+  await page.goto('./?screen=gestures');
+  await expect(page.locator('#pose-guide')).toContainText('1 mano(s)');
+  await page.locator('#label').selectOption('buey');
+  await expect(page.locator('#pose-guide')).toContainText('2 mano(s)');
+  await expect(page.locator('#pose-guide')).toContainText('formando una L');
+  await page.locator('#import').setInputFiles({ name: 'antiguo.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify([{ id: 'old', features: Array(129).fill(0) }])) });
+  await expect(page.locator('#record-status')).toContainText('catálogo anterior');
+  await expect(page.locator('#counts')).toContainText('0 muestras');
 });

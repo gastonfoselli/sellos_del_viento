@@ -3,36 +3,42 @@
     "id": "tigre",
     "name": "Tigre",
     "key": "1",
-    "description": "Índices y medios arriba, con las manos juntas sin entrelazar."
+    "handCount": 1,
+    "description": "Una mano: índice y medio en V, los otros dedos cerrados. Palma hacia la cámara; la otra mano fuera del encuadre."
   },
   {
     "id": "buey",
     "name": "Buey",
     "key": "2",
-    "description": "Una mano horizontal delante de la otra vertical, con los dedos abiertos."
+    "handCount": 2,
+    "description": "Dos manos separadas: izquierda en puño y derecha con índice arriba y pulgar lateral formando una L. Sin superponerlas."
   },
   {
     "id": "perro",
     "name": "Perro",
     "key": "3",
-    "description": "Un puño debajo de la palma abierta de la otra mano."
+    "handCount": 1,
+    "description": "Una mano: solo el índice arriba, los demás dedos cerrados. Palma hacia la cámara; la otra mano fuera del encuadre."
   },
   {
     "id": "pajaro",
     "name": "Pájaro",
     "key": "4",
-    "description": "Índices y pulgares unidos por las puntas para formar un triángulo."
+    "handCount": 1,
+    "description": "Una mano abierta con los cinco dedos extendidos y separados, palma hacia la cámara. La otra mano fuera del encuadre."
   },
   {
     "id": "carnero",
     "name": "Carnero",
     "key": "5",
-    "description": "Dos puños separados con los pulgares hacia arriba."
+    "handCount": 2,
+    "description": "Dos manos separadas: ambos puños cerrados con los pulgares arriba. Sin tocarse ni superponerse."
   },
   {
     "id": "serpiente",
     "name": "Serpiente",
     "key": "6",
-    "description": "Palmas abiertas enfrentadas sin tocarse."
+    "handCount": 2,
+    "description": "Dos manos separadas: solo los dos índices arriba, los demás dedos cerrados. Palmas hacia la cámara, sin superponerlas."
   }
 ]

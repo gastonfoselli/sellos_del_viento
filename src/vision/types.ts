@@ -33,6 +33,7 @@ export interface StableGesture {
 }
 
 export interface GestureSample {
+  readonly schema: 'separated-v2';
   readonly id: string;
   readonly subjectId: string;
   readonly label: GestureLabel;

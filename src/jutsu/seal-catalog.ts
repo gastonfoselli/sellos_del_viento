@@ -11,12 +11,14 @@ export const sealIds = [
 
 export type SealId = (typeof sealIds)[number];
 export type GestureLabel = SealId | "none";
+export const GESTURE_SCHEMA = 'separated-v2' as const;
 
 export interface SealDefinition {
   readonly id: SealId;
   readonly name: string;
   readonly key: string;
   readonly description: string;
+  readonly handCount: 1 | 2;
 }
 
 function isSealId(value: string): value is SealId {
@@ -36,6 +38,8 @@ function parseSealDefinitions(value: unknown): readonly SealDefinition[] {
       !("name" in entry) ||
       !("key" in entry) ||
       !("description" in entry) ||
+      !("handCount" in entry) ||
+      (entry.handCount !== 1 && entry.handCount !== 2) ||
       typeof entry.id !== "string" ||
       !isSealId(entry.id) ||
       typeof entry.name !== "string" ||
@@ -50,6 +54,7 @@ function parseSealDefinitions(value: unknown): readonly SealDefinition[] {
       name: entry.name,
       key: entry.key,
       description: entry.description,
+      handCount: entry.handCount,
     } satisfies SealDefinition;
   });
 

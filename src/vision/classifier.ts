@@ -1,9 +1,9 @@
 import * as tf from '@tensorflow/tfjs';
-import { labels, splitBySubject } from './dataset';
+import { labels, splitBySubject, acceptsHandCount } from './dataset';
 import { NORMALIZED_FEATURE_COUNT } from './normalization';
 import type { GesturePrediction, GestureSample } from './types';
 
-const MODEL_URL = 'indexeddb://sellos-v1-129';
+const MODEL_URL = 'indexeddb://sellos-separated-v2-128';
 export async function initializeTensorflow(): Promise<void> {
   await tf.setBackend('cpu');
   await tf.ready();
@@ -19,7 +19,10 @@ export function predict(model: tf.LayersModel, features: readonly number[]): Ges
     const output = model.predict(tf.tensor2d([Array.from(features)])) as tf.Tensor;
     const values = Array.from(output.dataSync());
     const confidence = Math.max(...values);
-    return { label: labels[values.indexOf(confidence)] ?? 'none', confidence };
+    const label = labels[values.indexOf(confidence)] ?? 'none';
+    // Do not turn a partially tracked two-hand pose into a two-hand confirmation.
+    return acceptsHandCount(label, 1 + (features[127] ?? 0))
+      ? { label, confidence } : { label: 'none' as const, confidence: 0 };
   });
 }
 export async function trainClassifier(samples: readonly GestureSample[], subject: string, progress: (epoch: number) => void) {
